@@ -17,15 +17,18 @@
       <p class="text-sm text-stone-500 mt-1">匹克球雙打基準：每分鐘消耗 5 大卡</p>
     </header>
 
-    <!-- 三頁籤切換 -->
+    <!-- 四頁籤切換 -->
     <div class="flex bg-stone-200 rounded-xl p-1 mb-5 gap-1">
-      <button id="tabGuide" onclick="switchTab('guide')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow text-amber-700">
+      <button id="tabGuide" onclick="switchTab('guide')" class="flex-1 py-2 text-[11px] font-bold rounded-lg bg-white shadow text-amber-700">
         營養攻略
       </button>
-      <button id="tabStudent" onclick="switchTab('student')" class="flex-1 py-2 text-xs font-bold rounded-lg text-stone-600">
+      <button id="tabRules" onclick="switchTab('rules')" class="flex-1 py-2 text-[11px] font-bold rounded-lg text-stone-600">
+        匹克球規則
+      </button>
+      <button id="tabStudent" onclick="switchTab('student')" class="flex-1 py-2 text-[11px] font-bold rounded-lg text-stone-600">
         學生任務單
       </button>
-      <button id="tabTeacher" onclick="switchTab('teacher')" class="flex-1 py-2 text-xs font-bold rounded-lg text-stone-600">
+      <button id="tabTeacher" onclick="switchTab('teacher')" class="flex-1 py-2 text-[11px] font-bold rounded-lg text-stone-600">
         即時統計
       </button>
     </div>
@@ -113,12 +116,105 @@
         </div>
       </section>
 
+      <div class="flex gap-2">
+        <button onclick="switchTab('rules')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl shadow text-sm">
+          看匹克球規則
+        </button>
+        <button onclick="switchTab('student')" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl shadow text-sm">
+          填寫任務單 →
+        </button>
+      </div>
+    </div>
+
+    <!-- 頁籤二：匹克球規則介紹 -->
+    <div id="rulesPanel" class="hidden space-y-4">
+      <!-- 簡易球場示意圖 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-sky-800 text-base">一、認識匹克球場（簡易示意）</h2>
+        <div class="rounded-xl overflow-hidden border-2 border-white shadow-inner bg-emerald-600 text-white text-[11px] font-bold text-center">
+          <!-- 上半場 -->
+          <div class="grid grid-cols-2 border-b-2 border-white">
+            <div class="py-6 border-r border-white bg-sky-700/80">左發球區</div>
+            <div class="py-6 bg-sky-700/80">右發球區</div>
+          </div>
+          <!-- 上廚房區 -->
+          <div class="py-3 bg-amber-500/90 border-b-4 border-stone-900 text-stone-900 tracking-wide">
+            🚫 廚房區（非截擊區 NVZ）
+          </div>
+          <!-- 球網標籤 -->
+          <div class="bg-stone-900 text-white text-[10px] py-0.5 tracking-widest">
+            ═══ 球網 NET ═══
+          </div>
+          <!-- 下廚房區 -->
+          <div class="py-3 bg-amber-500/90 border-t-4 border-stone-900 text-stone-900 tracking-wide border-b-2 border-white">
+            🚫 廚房區（非截擊區 NVZ）
+          </div>
+          <!-- 下半場 -->
+          <div class="grid grid-cols-2">
+            <div class="py-6 border-r border-white bg-sky-700/80">右發球區</div>
+            <div class="py-6 bg-sky-700/80">左發球區</div>
+          </div>
+        </div>
+        <p class="text-[11px] text-stone-500 text-center">
+          尺寸與羽球雙打場地相同，但球網較低（中間高 34 吋／86 公分）
+        </p>
+      </section>
+
+      <!-- 4大核心規則 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-sky-800 text-base">二、新手必懂 4 大核心規則</h2>
+
+        <div class="bg-sky-50 p-3 rounded-xl border border-sky-100">
+          <div class="font-bold text-sky-900 text-sm">1️⃣ 只能「低手對角發球」</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            發球必須站在底線後方，以<strong>低手由下往上揮拍</strong>（擊球點須低於肚臍、拍頭低於手腕），斜對角發進對方發球區，且<strong>不可壓到廚房區邊線</strong>。每人只有一次發球機會（沒有一發、二發）。
+          </p>
+        </div>
+
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
+          <div class="font-bold text-amber-900 text-sm">2️⃣ 兩彈規則（Double Bounce Rule）</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            開球後的<strong>前兩球必須等球落地反彈</strong>才能打：<br />
+            • 第 1 彈：接發球方必須等球落地後回擊。<br />
+            • 第 2 彈：發球方也必須等球落地後回擊。<br />
+            <strong>第 3 球開始</strong>，雙方就可以選擇「落地再打」或「空中直接截擊」！
+          </p>
+        </div>
+
+        <div class="bg-rose-50 p-3 rounded-xl border border-rose-100">
+          <div class="font-bold text-rose-900 text-sm">3️⃣ 廚房區禁區規則（Non-Volley Zone）</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            球網兩側 7 英呎內稱為<strong>「廚房區」</strong>。雙腳站在廚房區內（或踩到線）時，<strong>絕對不能空中截擊（球未落地直接打）</strong>，但若球已經在廚房區內落地，就可以走進去把球救起來！
+          </p>
+        </div>
+
+        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+          <div class="font-bold text-emerald-900 text-sm">4️⃣ 計分方式與 11 分制</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            傳統規則為<strong>「發球方才能得分」</strong>，先得 <strong>11 分</strong>且領先 2 分獲勝。雙打喊分需報 3 個數字：<br />
+            <strong>（我方分數 － 對方分數 － 第幾位發球員 1 或 2）</strong><br />
+            <span class="text-[11px] text-emerald-800">例：開賽為「0-0-2」，先發球方失誤一次直接換對手發球。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 常見違規 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-2">
+        <h2 class="font-bold text-sky-800 text-base">三、課堂常見失分／違規快篩</h2>
+        <ul class="text-xs text-stone-600 space-y-1.5 leading-relaxed list-disc pl-4">
+          <li>發球時腳踩底線，或擊球點高於肚臍。</li>
+          <li>發球太短，球直接掉在對方<strong>廚房區或踩到廚房線</strong>。</li>
+          <li>空中截擊完，身體因慣性衝進廚房區或踩到線。</li>
+          <li>在兩彈規則還沒完成前，就衝上網空中截擊。</li>
+        </ul>
+      </section>
+
       <button onclick="switchTab('student')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl shadow text-sm">
-        看懂了！前往填寫任務單 →
+        規則懂了！前往填寫任務單 →
       </button>
     </div>
 
-    <!-- 頁籤二：學生表單區 -->
+    <!-- 頁籤三：學生表單區 -->
     <form id="studentForm" class="hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
         <h2 class="font-bold text-amber-800">基本資料</h2>
@@ -189,7 +285,7 @@
       </button>
     </form>
 
-    <!-- 頁籤三：教師即時統計區 -->
+    <!-- 頁籤四：教師即時統計區 -->
     <div id="teacherPanel" class="hidden space-y-4">
       <div class="flex justify-between items-center">
         <h2 class="font-bold text-lg text-stone-800">全班點餐即時數據</h2>
@@ -229,11 +325,13 @@
     function switchTab(tab) {
       const panels = {
         guide: document.getElementById("guidePanel"),
+        rules: document.getElementById("rulesPanel"),
         student: document.getElementById("studentForm"),
         teacher: document.getElementById("teacherPanel")
       };
       const tabs = {
         guide: document.getElementById("tabGuide"),
+        rules: document.getElementById("tabRules"),
         student: document.getElementById("tabStudent"),
         teacher: document.getElementById("tabTeacher")
       };
@@ -242,8 +340,8 @@
         const active = key === tab;
         panels[key].classList.toggle("hidden", !active);
         tabs[key].className = active
-          ? "flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow text-amber-700"
-          : "flex-1 py-2 text-xs font-bold rounded-lg text-stone-600";
+          ? "flex-1 py-2 text-[11px] font-bold rounded-lg bg-white shadow text-amber-700"
+          : "flex-1 py-2 text-[11px] font-bold rounded-lg text-stone-600";
       });
 
       if (tab === "teacher") loadStats();
