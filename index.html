@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>路易莎 × 匹克球｜運動營養點餐闖關</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans">
+  <div class="max-w-md mx-auto p-4 pb-16">
+    <!-- 頁首 -->
+    <header class="text-center mb-4">
+      <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        體適能 × 運動營養
+      </span>
+      <h1 class="text-2xl font-bold text-stone-900">路易莎點餐闖關任務單</h1>
+      <p class="text-sm text-stone-500 mt-1">匹克球雙打基準：每分鐘消耗 5 大卡</p>
+    </header>
+
+    <!-- 頁籤切換 -->
+    <div class="flex bg-stone-200 rounded-xl p-1 mb-5">
+      <button id="tabStudent" onclick="switchTab('student')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700">
+        學生任務單
+      </button>
+      <button id="tabTeacher" onclick="switchTab('teacher')" class="flex-1 py-2 text-sm font-bold rounded-lg text-stone-600">
+        教師即時統計
+      </button>
+    </div>
+
+    <!-- 學生表單區 -->
+    <form id="studentForm" class="space-y-4">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800">基本資料</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="studentId" placeholder="學號" required class="border rounded-lg px-3 py-2 text-sm w-full" />
+          <input type="text" id="name" placeholder="姓名" required class="border rounded-lg px-3 py-2 text-sm w-full" />
+        </div>
+        <input type="text" id="className" placeholder="班級／系級（選填）" class="border rounded-lg px-3 py-2 text-sm w-full" />
+      </div>
+
+      <!-- 關卡一 -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800">關卡一：情境點餐（預算 75 元內）</h2>
+        <select id="role" required class="border rounded-lg px-3 py-2 text-sm w-full bg-white">
+          <option value="">請選擇你的營養角色...</option>
+          <option value="提神反應型">提神反應型（純茶／黑咖啡）</option>
+          <option value="修復補給型">修復補給型（鮮奶類，非奶精）</option>
+          <option value="無咖啡因型">無咖啡因型（國寶茶／紅蜜系列）</option>
+        </select>
+
+        <select id="drinkSelect" required onchange="updateDrinkInfo()" class="border rounded-lg px-3 py-2 text-sm w-full bg-white">
+          <option value="">請選擇路易莎飲品...</option>
+          <option value="莊園級美式|15|55|M">莊園級美式 (M) - 55元 / 約15 kcal</option>
+          <option value="美式黑咖啡|15|45|M">美式黑咖啡 (M) - 45元 / 約15 kcal</option>
+          <option value="錫蘭紅茶/薰香綠茶(無糖)|0|30|M">錫蘭紅茶/綠茶 無糖 (M) - 30元 / 0 kcal</option>
+          <option value="四季翠玉青茶/烏龍(無糖)|0|40|L">四季翠玉青茶/烏龍 無糖 (L) - 40元 / 0 kcal</option>
+          <option value="紅翠青檸茶(無咖啡因)|10|35|M">紅翠青檸茶 無咖啡因 (M) - 35元 / 約10 kcal</option>
+          <option value="咖啡拿鐵(無糖)|110|65|M">咖啡拿鐵 無糖 (M) - 65元 / 約110 kcal</option>
+          <option value="泰勒紅茶拿鐵(無糖)|120|60|M">泰勒紅茶拿鐵 無糖 (M) - 60元 / 約120 kcal</option>
+          <option value="紅蜜鮮奶茶(無咖啡因)|160|55|M">紅蜜鮮奶茶 無咖啡因 (M) - 55元 / 約160 kcal</option>
+          <option value="咖啡拿鐵(半糖)|180|65|M">咖啡拿鐵 半糖 (M) - 65元 / 約180 kcal</option>
+          <option value="水果茶系列(微糖)|200|45|M">水果茶系列 微糖 (M) - 45元 / 約200 kcal</option>
+          <option value="水蜜桃蘋果茶(無咖啡因)|180|50|M">水蜜桃蘋果茶 無咖啡因 (M) - 50元 / 約180 kcal</option>
+          <option value="黑糖雪點奶茶|320|50|M">黑糖雪點奶茶 (M) - 50元 / 約320 kcal</option>
+          <option value="英國皇家紅茶冰沙|380|45|M">英國皇家紅茶冰沙 (M) - 45元 / 約380 kcal</option>
+          <option value="拿鐵咖啡冰沙|420|65|L">拿鐵咖啡冰沙 (L) - 65元 / 約420 kcal</option>
+        </select>
+
+        <input type="text" id="spec" placeholder="甜度／冰塊（例如：無糖去冰）" required class="border rounded-lg px-3 py-2 text-sm w-full" />
+        <div id="drinkHint" class="text-xs text-stone-500 hidden bg-stone-50 p-2 rounded-lg"></div>
+      </div>
+
+      <!-- 關卡二 -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800">關卡二：點餐前預測</h2>
+        <label class="block text-sm">你猜這杯飲料大概幾大卡？
+          <input type="number" id="guessCal" placeholder="例如：150" required class="border rounded-lg px-3 py-2 text-sm w-full mt-1" />
+        </label>
+      </div>
+
+      <!-- 關卡四 -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800">關卡三：匹克球賽後結算</h2>
+        <label class="block text-sm">實際高強度對打幾分鐘？（扣掉集合與撿球）
+          <input type="number" id="playMin" placeholder="例如：35" required oninput="calcResult()" class="border rounded-lg px-3 py-2 text-sm w-full mt-1" />
+        </label>
+        <div id="liveCalc" class="hidden bg-amber-50 border border-amber-200 p-3 rounded-xl text-sm">
+          <div>飲料實際熱量：<strong id="showActual">0</strong> kcal</div>
+          <div>運動消耗熱量：<strong id="showBurn">0</strong> kcal</div>
+          <div class="mt-1 pt-1 border-t border-amber-200">
+            結算：<strong id="showNet" class="text-base">0 kcal</strong>
+          </div>
+        </div>
+        <textarea id="reflection" rows="2" placeholder="一句話反思：下次會維持今天的選擇，還是調整？" class="border rounded-lg px-3 py-2 text-sm w-full"></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl shadow">
+        送出闖關紀錄
+      </button>
+    </form>
+
+    <!-- 教師即時統計區 -->
+    <div id="teacherPanel" class="hidden space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="font-bold text-lg text-stone-800">全班點餐即時數據</h2>
+        <button onclick="loadStats()" class="text-xs bg-amber-600 text-white px-3 py-1.5 rounded-lg font-bold">
+          重新整理
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+          <div class="text-xs text-stone-500">已填寫人數</div>
+          <div id="statCount" class="text-2xl font-bold text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+          <div class="text-xs text-stone-500">平均飲料熱量</div>
+          <div id="statAvgCal" class="text-2xl font-bold text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+          <div class="text-xs text-stone-500">熱量赤字人數</div>
+          <div id="statDeficit" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow-sm border text-center">
+          <div class="text-xs text-stone-500">熱量盈餘人數</div>
+          <div id="statSurplus" class="text-2xl font-bold text-rose-600 mt-1">0</div>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border">
+        <h3 class="font-bold text-sm text-stone-700 mb-2">最新填寫紀錄</h3>
+        <div id="statList" class="space-y-2 text-xs text-stone-600">載入中...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "請貼上您的_APPS_SCRIPT_URL";
+    let currentDrink = { name: "", cal: 0, price: 0, size: "" };
+
+    function switchTab(tab) {
+      const isStudent = tab === "student";
+      document.getElementById("studentForm").classList.toggle("hidden", !isStudent);
+      document.getElementById("teacherPanel").classList.toggle("hidden", isStudent);
+      document.getElementById("tabStudent").className = isStudent
+        ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700"
+        : "flex-1 py-2 text-sm font-bold rounded-lg text-stone-600";
+      document.getElementById("tabTeacher").className = !isStudent
+        ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700"
+        : "flex-1 py-2 text-sm font-bold rounded-lg text-stone-600";
+      if (!isStudent) loadStats();
+    }
+
+    function updateDrinkInfo() {
+      const val = document.getElementById("drinkSelect").value;
+      if (!val) return;
+      const [name, cal, price, size] = val.split("|");
+      currentDrink = { name, cal: Number(cal), price: Number(price), size };
+      const hint = document.getElementById("drinkHint");
+      hint.classList.remove("hidden");
+      hint.textContent = `已選：${name} (${size})｜${price} 元｜系統基準熱量：${cal} 大卡`;
+      calcResult();
+    }
+
+    function calcResult() {
+      const min = Number(document.getElementById("playMin").value) || 0;
+      if (!currentDrink.name || min === 0) return;
+      const burn = min * 5;
+      const net = currentDrink.cal - burn;
+      document.getElementById("liveCalc").classList.remove("hidden");
+      document.getElementById("showActual").textContent = currentDrink.cal;
+      document.getElementById("showBurn").textContent = burn;
+      const status = net < 0 ? "熱量赤字" : net > 0 ? "熱量盈餘" : "打平";
+      document.getElementById("showNet").textContent = `${net > 0 ? "+" : ""}${net} kcal (${status})`;
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "傳送中...";
+
+      const playMin = Number(document.getElementById("playMin").value) || 0;
+      const netCal = currentDrink.cal - playMin * 5;
+
+      const payload = {
+        studentId: document.getElementById("studentId").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        className: document.getElementById("className").value.trim(),
+        role: document.getElementById("role").value,
+        drinkName: currentDrink.name,
+        spec: document.getElementById("spec").value.trim(),
+        price: currentDrink.price,
+        guessCal: Number(document.getElementById("guessCal").value) || 0,
+        actualCal: currentDrink.cal,
+        playMin,
+        netCal,
+        reflection: document.getElementById("reflection").value.trim()
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        alert("送出成功！可以切換到「教師即時統計」看全班結果囉！");
+        e.target.reset();
+        document.getElementById("liveCalc").classList.add("hidden");
+        document.getElementById("drinkHint").classList.add("hidden");
+      } catch (err) {
+        alert("傳送失敗，請檢查網路或網址設定。");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "送出闖關紀錄";
+      }
+    });
+
+    async function loadStats() {
+      const listEl = document.getElementById("statList");
+      listEl.textContent = "載入中...";
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        const count = data.length;
+        const avgCal = count ? Math.round(data.reduce((s, d) => s + d.actualCal, 0) / count) : 0;
+        const deficit = data.filter(d => d.netCal < 0).length;
+        const surplus = data.filter(d => d.netCal > 0).length;
+
+        document.getElementById("statCount").textContent = count;
+        document.getElementById("statAvgCal").textContent = `${avgCal}`;
+        document.getElementById("statDeficit").textContent = deficit;
+        document.getElementById("statSurplus").textContent = surplus;
+
+        listEl.innerHTML = data.slice(-8).reverse().map(d =>
+          `<div class="flex justify-between border-b pb-1">
+            <span><strong>${d.name}</strong>｜${d.drinkName}</span>
+            <span class="${d.netCal <= 0 ? 'text-emerald-600' : 'text-rose-600'} font-bold">
+              ${d.netCal > 0 ? '+' : ''}${d.netCal} kcal
+            </span>
+          </div>`
+        ).join("") || "目前尚無資料";
+      } catch (err) {
+        listEl.textContent = "讀取失敗，請確認 Apps Script 已部署為「所有人可存取」。";
+      }
+    }
+  </script>
+</body>
+</html>
