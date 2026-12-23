@@ -17,18 +17,109 @@
       <p class="text-sm text-stone-500 mt-1">匹克球雙打基準：每分鐘消耗 5 大卡</p>
     </header>
 
-    <!-- 頁籤切換 -->
-    <div class="flex bg-stone-200 rounded-xl p-1 mb-5">
-      <button id="tabStudent" onclick="switchTab('student')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700">
+    <!-- 三頁籤切換 -->
+    <div class="flex bg-stone-200 rounded-xl p-1 mb-5 gap-1">
+      <button id="tabGuide" onclick="switchTab('guide')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow text-amber-700">
+        營養攻略
+      </button>
+      <button id="tabStudent" onclick="switchTab('student')" class="flex-1 py-2 text-xs font-bold rounded-lg text-stone-600">
         學生任務單
       </button>
-      <button id="tabTeacher" onclick="switchTab('teacher')" class="flex-1 py-2 text-sm font-bold rounded-lg text-stone-600">
-        教師即時統計
+      <button id="tabTeacher" onclick="switchTab('teacher')" class="flex-1 py-2 text-xs font-bold rounded-lg text-stone-600">
+        即時統計
       </button>
     </div>
 
-    <!-- 學生表單區 -->
-    <form id="studentForm" class="space-y-4">
+    <!-- 頁籤一：運動營養攻略 -->
+    <div id="guidePanel" class="space-y-4">
+      <!-- 三大角色差異 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800 text-base">一、三大營養角色怎麼選？</h2>
+        
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
+          <div class="font-bold text-amber-900 text-sm">⚡ 提神反應型（純茶／黑咖啡）</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            幾乎零熱量（0～15 kcal），含咖啡因與茶多酚，能提升神經專注度與反應速度，適合想在匹克球「廚房區」快速截擊、又不想攝取多餘熱量的人。
+          </p>
+        </div>
+
+        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+          <div class="font-bold text-emerald-900 text-sm">💪 修復補給型（無糖拿鐵／鮮奶茶）</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            含鮮乳提供優質<strong>蛋白質與鈣質</strong>（中杯無糖約 110～140 kcal），有助於運動後肌肉修復與肝醣補充，是打完球再喝的黃金選擇。
+          </p>
+        </div>
+
+        <div class="bg-sky-50 p-3 rounded-xl border border-sky-100">
+          <div class="font-bold text-sky-900 text-sm">🌿 無咖啡因型（菜單右下角專區）</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            適合喝咖啡易心悸、腸胃不適或怕晚上睡不著的人。菜單右下角標註了三款無咖啡因飲品：<strong>紅翠青檸茶</strong>（熱量最低）、<strong>紅蜜鮮奶茶</strong>（含蛋白質但有蜂蜜糖分）、<strong>水蜜桃蘋果茶</strong>（果醬基底含糖）。
+          </p>
+        </div>
+      </section>
+
+      <!-- 菜單迷思破解 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800 text-base">二、菜單上的營養迷思破解</h2>
+
+        <div class="border-l-4 border-amber-500 pl-3">
+          <h3 class="font-bold text-sm text-stone-800">「奶茶」vs.「鮮奶茶」差在哪？</h3>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            菜單單品茶區寫著 <strong>+15 升級奶茶、+20 升級鮮奶茶</strong>。多花 5 元買到的營養價值完全不同：奶茶使用的是<strong>奶精（植物油＋香料）</strong>，幾乎沒有蛋白質；鮮奶茶則是<strong>鮮乳</strong>，能提供運動後需要的蛋白質與鈣質。
+          </p>
+        </div>
+
+        <div class="border-l-4 border-rose-400 pl-3">
+          <h3 class="font-bold text-sm text-stone-800">「水果茶」真的比較健康嗎？</h3>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            許多人為了健康會點「百香綠茶」或「鮮橙綠茶」，卻不知這類飲品主要熱量全來自<strong>果糖與濃縮果醬</strong>。喝下一杯大杯半糖水果茶（約 220 kcal），等同於剛才在匹克球場上認真雙打 <strong>45 分鐘</strong>的努力全部歸零。
+          </p>
+        </div>
+      </section>
+
+      <!-- 糖與咖啡因雙面刃 & 液體熱量 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
+        <h2 class="font-bold text-amber-800 text-base">三、「糖」與「咖啡因」的雙面刃</h2>
+
+        <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+          <li>
+            <strong class="text-emerald-700">✅ 喝對時間（運動前 30～60 分鐘）：</strong>
+            適量的咖啡因（如半杯美式或無糖拿鐵）可以幫助提高反應速度與降低疲勞感，很適合需要快速反應的匹克球「廚房區」截擊。
+          </li>
+          <li>
+            <strong class="text-rose-700">⚠️ 喝錯地雷（高糖飲品）：</strong>
+            如果打球前喝下全糖拿鐵（約 40～54g 糖），血糖會快速飆升又驟降（<strong>反應性低血糖</strong>），打球到一半反而更容易覺得頭暈、疲倦。
+          </li>
+        </ul>
+
+        <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+          <div class="font-bold text-rose-800 text-xs mb-1">🍬 破解「液體熱量」的盲點</div>
+          <p class="text-xs text-stone-700 leading-relaxed">
+            一包路易莎糖包是 4 公克，一杯大杯冰全糖拿鐵（54.4g 糖）相當於直接吞下 <strong>13.6 包糖</strong>！喝完一杯只需要 5 分鐘，但要打超過 <strong>1 小時</strong>的雙打匹克球才能消耗掉。
+          </p>
+        </div>
+      </section>
+
+      <!-- 運動前後黃金選擇 -->
+      <section class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-2">
+        <h2 class="font-bold text-amber-800 text-base">四、運動前 vs. 運動後黃金選擇</h2>
+        <div class="text-xs text-stone-600 space-y-2 leading-relaxed">
+          <p>
+            <strong>• 喝完才打球（運動前）：</strong>優先選擇<strong>無糖／微糖茶類、無糖拿鐵</strong>或<strong>低卡黑咖啡</strong>，避免運動時腸胃不適或腹脹。
+          </p>
+          <p>
+            <strong>• 打完才喝（運動後）：</strong><strong>無糖／微糖鮮奶茶或拿鐵</strong>是絕佳選擇，因為牛奶中的蛋白質與少量碳水化合物可以幫助肌肉修復與補充肝醣。
+          </p>
+        </div>
+      </section>
+
+      <button onclick="switchTab('student')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl shadow text-sm">
+        看懂了！前往填寫任務單 →
+      </button>
+    </div>
+
+    <!-- 頁籤二：學生表單區 -->
+    <form id="studentForm" class="hidden space-y-4">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
         <h2 class="font-bold text-amber-800">基本資料</h2>
         <div class="grid grid-cols-2 gap-2">
@@ -64,7 +155,14 @@
           <option value="黑糖雪點奶茶|320|M">黑糖雪點奶茶 (M) / 約320 kcal</option>
           <option value="英國皇家紅茶冰沙|380|M">英國皇家紅茶冰沙 (M) / 約380 kcal</option>
           <option value="拿鐵咖啡冰沙|420|L">拿鐵咖啡冰沙 (L) / 約420 kcal</option>
+          <option value="OTHER">其他（選單裡沒有，自行填寫名稱與熱量）</option>
         </select>
+
+        <!-- 其他品項自訂區塊 -->
+        <div id="customDrinkBox" class="hidden space-y-2 bg-amber-50 p-3 rounded-xl border border-amber-200">
+          <input type="text" id="customDrinkName" placeholder="請輸入飲品名稱（例如：焦糖瑪奇朵 大杯）" oninput="updateCustomDrink()" class="border rounded-lg px-3 py-2 text-sm w-full bg-white" />
+          <input type="number" id="customDrinkCal" placeholder="請輸入預估或查詢到的熱量 (kcal)" oninput="updateCustomDrink()" class="border rounded-lg px-3 py-2 text-sm w-full bg-white" />
+        </div>
 
         <input type="text" id="spec" placeholder="甜度／冰塊（例如：無糖去冰）" required class="border rounded-lg px-3 py-2 text-sm w-full" />
         <div id="drinkHint" class="text-xs text-stone-500 hidden bg-stone-50 p-2 rounded-lg"></div>
@@ -72,20 +170,12 @@
 
       <!-- 關卡二 -->
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
-        <h2 class="font-bold text-amber-800">關卡二：點餐前預測</h2>
-        <label class="block text-sm">你猜這杯飲料大概幾大卡？
-          <input type="number" id="guessCal" placeholder="例如：150" required class="border rounded-lg px-3 py-2 text-sm w-full mt-1" />
-        </label>
-      </div>
-
-      <!-- 關卡三 -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200 space-y-3">
-        <h2 class="font-bold text-amber-800">關卡三：匹克球賽後結算</h2>
+        <h2 class="font-bold text-amber-800">關卡二：匹克球賽後結算</h2>
         <label class="block text-sm">實際高強度對打幾分鐘？（扣掉集合與撿球）
           <input type="number" id="playMin" placeholder="例如：35" required oninput="calcResult()" class="border rounded-lg px-3 py-2 text-sm w-full mt-1" />
         </label>
         <div id="liveCalc" class="hidden bg-amber-50 border border-amber-200 p-3 rounded-xl text-sm">
-          <div>飲料實際熱量：<strong id="showActual">0</strong> kcal</div>
+          <div>飲料熱量：<strong id="showActual">0</strong> kcal</div>
           <div>運動消耗熱量：<strong id="showBurn">0</strong> kcal</div>
           <div class="mt-1 pt-1 border-t border-amber-200">
             結算：<strong id="showNet" class="text-base">0 kcal</strong>
@@ -99,7 +189,7 @@
       </button>
     </form>
 
-    <!-- 教師即時統計區 -->
+    <!-- 頁籤三：教師即時統計區 -->
     <div id="teacherPanel" class="hidden space-y-4">
       <div class="flex justify-between items-center">
         <h2 class="font-bold text-lg text-stone-800">全班點餐即時數據</h2>
@@ -137,26 +227,68 @@
     let currentDrink = { name: "", cal: 0, size: "" };
 
     function switchTab(tab) {
-      const isStudent = tab === "student";
-      document.getElementById("studentForm").classList.toggle("hidden", !isStudent);
-      document.getElementById("teacherPanel").classList.toggle("hidden", isStudent);
-      document.getElementById("tabStudent").className = isStudent
-        ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700"
-        : "flex-1 py-2 text-sm font-bold rounded-lg text-stone-600";
-      document.getElementById("tabTeacher").className = !isStudent
-        ? "flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-amber-700"
-        : "flex-1 py-2 text-sm font-bold rounded-lg text-stone-600";
-      if (!isStudent) loadStats();
+      const panels = {
+        guide: document.getElementById("guidePanel"),
+        student: document.getElementById("studentForm"),
+        teacher: document.getElementById("teacherPanel")
+      };
+      const tabs = {
+        guide: document.getElementById("tabGuide"),
+        student: document.getElementById("tabStudent"),
+        teacher: document.getElementById("tabTeacher")
+      };
+
+      Object.keys(panels).forEach(key => {
+        const active = key === tab;
+        panels[key].classList.toggle("hidden", !active);
+        tabs[key].className = active
+          ? "flex-1 py-2 text-xs font-bold rounded-lg bg-white shadow text-amber-700"
+          : "flex-1 py-2 text-xs font-bold rounded-lg text-stone-600";
+      });
+
+      if (tab === "teacher") loadStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function updateDrinkInfo() {
       const val = document.getElementById("drinkSelect").value;
-      if (!val) return;
+      const customBox = document.getElementById("customDrinkBox");
+      const customNameEl = document.getElementById("customDrinkName");
+      const customCalEl = document.getElementById("customDrinkCal");
+      const hint = document.getElementById("drinkHint");
+
+      if (val === "OTHER") {
+        customBox.classList.remove("hidden");
+        customNameEl.required = true;
+        customCalEl.required = true;
+        updateCustomDrink();
+        return;
+      } else {
+        customBox.classList.add("hidden");
+        customNameEl.required = false;
+        customCalEl.required = false;
+      }
+
+      if (!val) {
+        currentDrink = { name: "", cal: 0, size: "" };
+        hint.classList.add("hidden");
+        return;
+      }
+
       const [name, cal, size] = val.split("|");
       currentDrink = { name, cal: Number(cal), size };
-      const hint = document.getElementById("drinkHint");
       hint.classList.remove("hidden");
       hint.textContent = `已選：${name} (${size})｜系統基準熱量：${cal} 大卡`;
+      calcResult();
+    }
+
+    function updateCustomDrink() {
+      const name = document.getElementById("customDrinkName").value.trim() || "其他飲品";
+      const cal = Number(document.getElementById("customDrinkCal").value) || 0;
+      currentDrink = { name, cal, size: "自訂" };
+      const hint = document.getElementById("drinkHint");
+      hint.classList.remove("hidden");
+      hint.textContent = `自訂品項：${name}｜填入熱量：${cal} 大卡`;
       calcResult();
     }
 
@@ -188,7 +320,6 @@
         role: document.getElementById("role").value,
         drinkName: currentDrink.name,
         spec: document.getElementById("spec").value.trim(),
-        guessCal: Number(document.getElementById("guessCal").value) || 0,
         actualCal: currentDrink.cal,
         playMin,
         netCal,
@@ -202,8 +333,9 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        alert("送出成功！可以切換到「教師即時統計」看全班結果囉！");
+        alert("送出成功！可以切換到「即時統計」看全班結果囉！");
         e.target.reset();
+        document.getElementById("customDrinkBox").classList.add("hidden");
         document.getElementById("liveCalc").classList.add("hidden");
         document.getElementById("drinkHint").classList.add("hidden");
       } catch (err) {
